@@ -1,0 +1,3 @@
+{"role":"system","content":"Session bootstrap"}
+{"role":"user","content":"We should store memory notes in memory.md"}
+{"role":"assistant","content":"Agreed. We will index memory.md and memory/"}

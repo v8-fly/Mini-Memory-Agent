@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Memory</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="orb orb-three"></div>
+    </div>
+
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Agentic Memory System</p>
+          <h1>Mini Memory</h1>
+          <p class="subtitle">
+            Durable, local-first memory with hybrid retrieval. Index your notes, ask questions,
+            and see your knowledge surface instantly.
+          </p>
+          <div class="actions">
+            <button class="primary" id="indexBtn">Index Memory</button>
+            <button class="ghost" id="healthBtn">Check Status</button>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>System Defaults</h3>
+          <ul>
+            <li>Storage: SQLite</li>
+            <li>Retrieval: Vector + Keyword</li>
+            <li>Embedder: OpenAI</li>
+          </ul>
+          <div class="pill">Policy gated</div>
+        </div>
+      </header>
+
+      <section class="search-panel">
+        <div class="search-box">
+          <label for="query">Ask your memory</label>
+          <div class="input-row">
+            <input id="query" type="text" placeholder="how did we handle auth last time?" />
+            <button id="searchBtn">Search</button>
+          </div>
+          <div class="hint">Tip: index first whenever you add new notes.</div>
+        </div>
+
+        <div class="status" id="status">Ready.</div>
+      </section>
+
+      <section class="capture">
+        <div class="capture-card">
+          <div>
+            <p class="eyebrow">Add Memory</p>
+            <h2>Capture a new memory</h2>
+            <p class="subtitle">
+              Write a quick note and we will store it as a new memory entry, then index it.
+            </p>
+          </div>
+          <form id="memoryForm">
+            <label for="memoryTitle">Title (optional)</label>
+            <input id="memoryTitle" type="text" placeholder="Auth decisions" />
+            <label for="memoryContent">Memory text</label>
+            <textarea id="memoryContent" rows="6" placeholder="We chose JWT auth with refresh tokens..."></textarea>
+            <button type="submit" class="primary">Save & Index</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="results" id="results">
+        <div class="empty">
+          <h2>Results will appear here</h2>
+          <p>Search to see top memory chunks with citations and scores.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

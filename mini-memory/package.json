@@ -1,0 +1,27 @@
+{
+  "name": "mini-memory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "index": "node dist/index.js index",
+    "search": "node dist/index.js search",
+    "serve": "node dist/index.js serve"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "openai": "^4.80.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/better-sqlite3": "^7.6.9",
+    "typescript": "^5.7.2"
+  }
+}
