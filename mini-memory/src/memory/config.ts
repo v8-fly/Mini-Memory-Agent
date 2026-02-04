@@ -18,6 +18,11 @@ export type MemoryConfig = {
   maxResults: number;
   autoIndexOnStart: boolean;
   autoIndexIntervalMs: number;
+  answer: {
+    enable: boolean;
+    model: string;
+    maxTokens: number;
+  };
   policy: {
     enableIndex: boolean;
     enableSearch: boolean;
@@ -57,6 +62,11 @@ export function getConfig(rootDir: string = process.cwd()): MemoryConfig {
     maxResults: Number(process.env.MEMORY_MAX_RESULTS ?? 8),
     autoIndexOnStart: (process.env.MEMORY_AUTO_INDEX_ON_START ?? "true") === "true",
     autoIndexIntervalMs: Number(process.env.MEMORY_AUTO_INDEX_INTERVAL_MS ?? 0),
+    answer: {
+      enable: (process.env.MEMORY_ENABLE_ANSWER ?? "true") === "true",
+      model: process.env.MEMORY_ANSWER_MODEL ?? "gpt-4o-mini",
+      maxTokens: Number(process.env.MEMORY_ANSWER_MAX_TOKENS ?? 300),
+    },
     policy: {
       enableIndex: (process.env.MEMORY_ENABLE_INDEX ?? "true") === "true",
       enableSearch: (process.env.MEMORY_ENABLE_SEARCH ?? "true") === "true",

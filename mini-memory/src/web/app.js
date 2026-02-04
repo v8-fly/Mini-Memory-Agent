@@ -7,6 +7,7 @@ const queryInput = document.getElementById("query");
 const memoryForm = document.getElementById("memoryForm");
 const memoryTitle = document.getElementById("memoryTitle");
 const memoryContent = document.getElementById("memoryContent");
+const answerCard = document.getElementById("answerCard");
 
 function setStatus(message) {
   statusEl.textContent = message;
@@ -15,15 +16,18 @@ function setStatus(message) {
 function renderResults(results) {
   resultsEl.innerHTML = "";
   if (!results || results.length === 0) {
-    resultsEl.innerHTML = `
-      <div class="empty">
-        <h2>No results yet</h2>
-        <p>Try a different query or re-index your memory.</p>
-      </div>
+    resultsEl.appendChild(answerCard);
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML = `
+      <h2>No results yet</h2>
+      <p>Try a different query or re-index your memory.</p>
     `;
+    resultsEl.appendChild(empty);
     return;
   }
 
+  resultsEl.appendChild(answerCard);
   results.forEach((item) => {
     const card = document.createElement("div");
     card.className = "result-card";
@@ -38,6 +42,17 @@ function renderResults(results) {
     `;
     resultsEl.appendChild(card);
   });
+}
+
+function renderAnswer(answer) {
+  if (!answerCard) {
+    return;
+  }
+  answerCard.innerHTML = `
+    <p class="eyebrow">Answer</p>
+    <h2>Memory response</h2>
+    <p class="subtitle">${answer || "No answer available."}</p>
+  `;
 }
 
 indexBtn.addEventListener("click", async () => {
@@ -82,6 +97,7 @@ searchBtn.addEventListener("click", async () => {
     if (!data.ok) {
       throw new Error(data.error || "Search failed");
     }
+    renderAnswer(data.answer);
     renderResults(data.results);
     setStatus(`Found ${data.results.length} results.`);
   } catch (err) {

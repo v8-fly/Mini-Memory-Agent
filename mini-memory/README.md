@@ -100,6 +100,7 @@ The UI provides:
 - Index button
 - Search input + results
 - Add Memory form (writes a new file into `memory/` and indexes automatically)
+- Answer panel (LLM-synthesized answer with citations)
 
 ## CLI Usage
 
@@ -140,6 +141,9 @@ All configuration is via environment variables. Defaults are sensible for local 
 - `MEMORY_ENABLE_SEARCH` (default: true)
 - `MEMORY_AUTO_INDEX_ON_START` (default: true)
 - `MEMORY_AUTO_INDEX_INTERVAL_MS` (default: 0)
+- `MEMORY_ENABLE_ANSWER` (default: true)
+- `MEMORY_ANSWER_MODEL` (default: `gpt-4o-mini`)
+- `MEMORY_ANSWER_MAX_TOKENS` (default: 300)
 
 ## Policy Gating
 

@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { getConfig } from "./config.js";
 import { indexMemory } from "./index.js";
 import { searchMemory } from "./search.js";
+import { synthesizeAnswer } from "./answer.js";
 
 const MIME: Record<string, string> = {
   ".html": "text/html",
@@ -137,8 +138,18 @@ export async function startServer(port: number) {
             return;
           }
           const results = await searchMemory(config, query);
+          const answer = await synthesizeAnswer(
+            config,
+            query,
+            results.map((result) => ({
+              path: result.path,
+              startLine: result.startLine,
+              endLine: result.endLine,
+              text: result.text,
+            }))
+          );
           res.writeHead(200, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ ok: true, results }));
+          res.end(JSON.stringify({ ok: true, results, answer }));
           return;
         } catch (err) {
           res.writeHead(500, { "Content-Type": "application/json" });
